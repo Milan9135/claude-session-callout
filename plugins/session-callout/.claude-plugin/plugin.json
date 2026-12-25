@@ -4,6 +4,6 @@
   "description": "Says which session needs you and why, in one short sentence. Stays quiet for the session you are looking at. Windows only.",
   "license": "MIT",
   "author": { "name": "Milan9135" },
-  "repository": "https://github.com/Milan9135/session-callout",
+  "repository": "https://github.com/Milan9135/claude-session-callout",
   "keywords": ["voice", "notifications", "text-to-speech", "windows"]
 }

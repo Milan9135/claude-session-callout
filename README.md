@@ -29,7 +29,7 @@ Running several coding agents at once means constantly checking which one is stu
 You need Windows and the [`claude` command](https://code.claude.com/docs/en/overview). The Claude desktop app alone doesn't add that command to your terminal. Then run:
 
 ```
-claude plugin marketplace add Milan9135/session-callout
+claude plugin marketplace add Milan9135/claude-session-callout
 claude plugin install session-callout@session-callout
 ```
 
@@ -117,7 +117,7 @@ Claude Code runs [`speak.ps1`](plugins/session-callout/scripts/speak.ps1) in the
 - Test the items above
 - Make natural voices start sooner
 
-Found a problem? Please [open an issue](https://github.com/Milan9135/session-callout/issues).
+Found a problem? Please [open an issue](https://github.com/Milan9135/claude-session-callout/issues).
 
 ## Limitations
 
@@ -161,6 +161,8 @@ Session Callout focuses on running several sessions at once: it says which sessi
 Built with [Claude Code](https://code.claude.com/docs/en/overview).
 
 Voices by [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0), run with [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) (Apache 2.0). Neither is bundled here; the installer downloads them from their official releases.
+
+This is an unofficial community project, not made or endorsed by Anthropic.
 
 ## License
 
