@@ -1,0 +1,11 @@
+{
+  "muted": false,
+  "voice": "kokoro:george",
+  "customModels": [],
+  "speed": 1.0,
+  "volume": 100,
+  "aiSummary": true,
+  "maxCharacters": 120,
+  "quietWhenViewing": true,
+  "awayMinutes": 5
+}
