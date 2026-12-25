@@ -3,7 +3,7 @@
 **Hear which Claude Code session finished, and what it needs from you.**
 
 > [!NOTE]
-> **Early version (0.1.0).** I started this project in December 2026. The main features work, but it has only been tested on my own Windows 11 PC. See [Project status](#project-status) for what is and isn't tested.
+> **Early version (0.1.0).** I started this project in December 2026. The main features work, and I've tried it out while building it and while working on other things, but it hasn't been thoroughly tested yet. See [Project status](#project-status) for details.
 
 Running several coding agents at once means constantly checking which one is done and which one is stuck on a question. Agent Voice says it out loud, using the session's own name and a one-line summary:
 
@@ -93,9 +93,9 @@ Claude Code runs [`speak.ps1`](plugins/agent-voice/scripts/speak.ps1) in the bac
 
 ## Project status
 
-**Tested so far**, on one Windows 11 PC:
+**Lightly tested so far**, on my Windows 11 PC, during development and while working on other things:
 
-- Announcing finished work in real Claude Code sessions, with Claude Haiku summaries
+- Announcing finished work and questions in real Claude Code sessions, with Claude Haiku summaries
 - Staying quiet for the session on screen in the Claude desktop app, using simulated events
 - Two announcements at once taking turns
 - Natural voices, Windows voices and a Piper model
