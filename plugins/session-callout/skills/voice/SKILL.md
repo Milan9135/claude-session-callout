@@ -13,6 +13,7 @@ To change something, read the user's file if it exists, set only the requested k
 | Key | Meaning |
 |---|---|
 | `muted` | `true` silences everything |
+| `announceDone` | `true` also announces finished work. By default it only speaks when the user is needed |
 | `voice` | `kokoro:<name>`, `windows:<exact voice name>` or `model:<folder path>` |
 | `customModels` | List of the user's own model folders, shown in the settings window |
 | `speed` | 0.5 to 2.0, where 1.0 is normal |

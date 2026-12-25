@@ -1,14 +1,12 @@
 # Session Callout
 
-**Hear which Claude Code session finished, and what it needs from you.**
+**Hear which Claude Code session needs you, and why.**
 
 > [!NOTE]
 > **Early version (0.1.0).** I started this project in December 2026. The main features work, and I've tried it out while building it and while working on other things, but it hasn't been thoroughly tested yet. See [Project status](#project-status) for details.
 
-Running several coding agents at once means constantly checking which one is done and which one is stuck on a question. Session Callout says it out loud, using the session's own name and a one-line summary:
+Running several coding agents at once means constantly checking which one is stuck waiting for you. Session Callout says it out loud, using the session's own name and one short sentence:
 
-> "Shop checkout is done. The coupon discount now applies before tax."
->
 > "Shop checkout asks: Should coupons apply before or after tax?"
 >
 > "Shop checkout needs permission: Install packages."
@@ -16,7 +14,8 @@ Running several coding agents at once means constantly checking which one is don
 ## Features
 
 - **Names the session**, so you know which agent is talking.
-- **Summarizes** the work or the question in one short sentence, instead of reading the whole reply.
+- **Only speaks when you're needed:** for a question, an approval, or something you have to do. It can announce finished work too, if you turn that on.
+- **Summarizes** in one short sentence, instead of reading the whole reply.
 - **Stays quiet when you're already looking** at that session in the Claude desktop app, unless you've stepped away from the PC.
 - **Takes turns** when several sessions finish at once.
 - **Ignores automatic approvals.** It only mentions a permission prompt that is still waiting for you.
@@ -63,7 +62,9 @@ flowchart LR
     A[Claude Code hook] --> B{Looking at<br/>this session?}
     B -- yes --> C[Stay silent]
     B -- no --> D[Summarize<br/>with Claude Haiku]
-    D --> E[Generate audio<br/>Kokoro or Windows]
+    D --> H{Do you need<br/>to do something?}
+    H -- no --> C
+    H -- yes --> E[Generate audio<br/>Kokoro or Windows]
     E --> F[Wait for<br/>your turn]
     F --> G[Speak]
 ```
@@ -72,7 +73,7 @@ Claude Code runs [`speak.ps1`](plugins/session-callout/scripts/speak.ps1) in the
 
 | Event | Meaning |
 |---|---|
-| `Stop` | The agent finished its turn |
+| `Stop` | The agent ended its turn, so it may be waiting for you |
 | `PreToolUse` for `AskUserQuestion` | The agent is asking a question |
 | `Notification` for `permission_prompt` | An approval has been waiting for about six seconds |
 
@@ -84,6 +85,7 @@ Claude Code runs [`speak.ps1`](plugins/session-callout/scripts/speak.ps1) in the
 - **Every step has a fallback.** If Haiku is unavailable, it reads a sentence from the reply. If the natural voice is missing or fails, it uses the Windows voice. Errors go to a log and never interrupt Claude.
 - **The speech engine stays on version 1.x.** In testing, version 2.0.4 skipped words missing from its dictionary, such as "renamed", and couldn't run the Piper model I tried.
 - **Downloads are pinned.** The voice installer checks both files against fixed SHA-256 hashes before unpacking them.
+- **Haiku decides whether you're needed.** Every turn ends with the same `Stop` event, whether the agent is asking something or just reporting. The model that writes the summary also labels it as one or the other. Without it, the script looks for a closing question.
 
 ## Privacy and cost
 

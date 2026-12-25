@@ -1,5 +1,6 @@
 {
   "muted": false,
+  "announceDone": false,
   "voice": "kokoro:george",
   "customModels": [],
   "speed": 1.0,

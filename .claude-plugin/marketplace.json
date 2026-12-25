@@ -6,7 +6,7 @@
     {
       "name": "session-callout",
       "source": "./plugins/session-callout",
-      "description": "Says which session finished or needs you, with a one-line summary (Windows)"
+      "description": "Says which session needs you and why, in one short sentence (Windows)"
     }
   ]
 }

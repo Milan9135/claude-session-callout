@@ -1,6 +1,6 @@
 # Session Callout
 
-Says which Claude Code session finished or needs you, using the session's name and a one-line summary. It stays quiet for the session you're already looking at. Windows only.
+Says which Claude Code session needs you and why, using the session's name and one short sentence. It can also announce finished work. It stays quiet for the session you're already looking at. Windows only.
 
 This is an early version. It has been lightly tested on one Windows 11 PC, but not thoroughly yet.
 

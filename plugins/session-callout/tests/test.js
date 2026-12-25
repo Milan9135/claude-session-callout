@@ -57,12 +57,21 @@ const cases = [
   ['dev server does not silence it', { hook_event_name: Stop, cwd: 'C:\\a', last_assistant_message: 'Up.', background_tasks: [{ type: 'shell', status: 'running' }] }, 'a is done. Up.'],
 ];
 
-const mutedSays = () => {
-  fs.writeFileSync(path.join(dir, 'config.json'), '{"muted":true}');
-  try { return say(cases[0][1]); } finally { fs.unlinkSync(path.join(dir, 'config.json')); }
-};
-assert.strictEqual(mutedSays(), '', 'the user config must be able to mute');
-console.log('ok   user config overrides defaults (muted)');
+const configure = settings => fs.writeFileSync(path.join(dir, 'config.json'), JSON.stringify(settings));
+const [done, question, ask, recap] = cases.map(c => c[1]);
+
+configure({ muted: true });
+assert.strictEqual(say(question), '', 'the user config must be able to mute');
+console.log('ok   muted: silent');
+
+configure({});
+assert.strictEqual(say(done), '', 'finished work must be silent by default');
+assert.strictEqual(say(recap), '', 'a recap without a question must be silent by default');
+assert.strictEqual(say(question), 'Caf\u00e9 login fix asks: Want me to push it?');
+assert.strictEqual(say(ask), 'Caf\u00e9 login fix asks: Install it now?');
+console.log('ok   default: speaks only when the user is needed');
+
+configure({ announceDone: true });   // for the cases below
 
 let failed = 0;
 for (const [name, hook, want] of cases) {

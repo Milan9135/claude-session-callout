@@ -16,7 +16,8 @@ $window = [Windows.Markup.XamlReader]::Parse(@'
     <Style x:Key="H" TargetType="TextBlock"><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="0,18,0,6"/></Style>
   </Window.Resources>
   <StackPanel Margin="24,18,24,22">
-    <CheckBox x:Name="Speak" Content="Speak announcements"/>
+    <CheckBox x:Name="Speak" Content="Speak when a session needs me"/>
+    <CheckBox x:Name="Done" Content="Also tell me when work is finished" Margin="22,6,0,6"/>
     <TextBlock Style="{StaticResource H}" Text="Voice"/>
     <ComboBox x:Name="Voice" Padding="8,6" MaxDropDownHeight="380" AutomationProperties.Name="Voice"/>
     <TextBlock x:Name="VoiceNote" TextWrapping="Wrap" Margin="0,6,0,0" FontSize="12.5" Foreground="#555555"/>
@@ -40,7 +41,7 @@ $window = [Windows.Markup.XamlReader]::Parse(@'
 </Window>
 '@)
 $ui = @{}
-foreach ($n in 'Speak', 'Voice', 'VoiceNote', 'Sample', 'Add', 'Install', 'Speed', 'SpeedText', 'Volume', 'VolumeText', 'Ai', 'Quiet', 'Away', 'AwayText', 'Save', 'Cancel', 'Status') { $ui[$n] = $window.FindName($n) }
+foreach ($n in 'Speak', 'Done', 'Voice', 'VoiceNote', 'Sample', 'Add', 'Install', 'Speed', 'SpeedText', 'Volume', 'VolumeText', 'Ai', 'Quiet', 'Away', 'AwayText', 'Save', 'Cancel', 'Status') { $ui[$n] = $window.FindName($n) }
 
 $config = Get-Config
 $models = New-Object Collections.ArrayList
@@ -81,7 +82,7 @@ function Update-Voices([string]$Selected) {
 function Read-Form {
     $new = Get-Config
     $values = @{
-        muted = -not $ui.Speak.IsChecked; customModels = [string[]]@($models); speed = [Math]::Round($ui.Speed.Value, 1)
+        muted = -not $ui.Speak.IsChecked; announceDone = [bool]$ui.Done.IsChecked; customModels = [string[]]@($models); speed = [Math]::Round($ui.Speed.Value, 1)
         volume = [int]$ui.Volume.Value; aiSummary = [bool]$ui.Ai.IsChecked; quietWhenViewing = [bool]$ui.Quiet.IsChecked
         awayMinutes = [int]$ui.Away.Value; voice = $ui.Voice.SelectedItem.Tag
     }
@@ -116,9 +117,11 @@ $showValues = {
     $ui.VolumeText.Text = 'Volume: {0:0}%' -f $ui.Volume.Value
     $ui.AwayText.Text = 'Unless I''ve been away {0:0} min' -f $ui.Away.Value
     $ui.Away.IsEnabled = [bool]$ui.Quiet.IsChecked
+    $ui.Done.IsEnabled = [bool]$ui.Speak.IsChecked
 }
 foreach ($s in 'Speed', 'Volume', 'Away') { $ui[$s].Add_ValueChanged($showValues) }
 $ui.Quiet.Add_Click($showValues)
+$ui.Speak.Add_Click($showValues)
 $ui.Voice.Add_SelectionChanged($showValues)
 
 $ui.Sample.Add_Click({
@@ -147,6 +150,7 @@ $ui.Save.Add_Click({ Save-Config (Read-Form); $window.Close() })
 $ui.Cancel.Add_Click({ $window.Close() })
 
 $ui.Speak.IsChecked = -not $config.muted
+$ui.Done.IsChecked = $config.announceDone
 $ui.Speed.Value = $config.speed
 $ui.Volume.Value = $config.volume
 $ui.Ai.IsChecked = $config.aiSummary

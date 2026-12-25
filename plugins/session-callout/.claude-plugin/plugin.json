@@ -1,7 +1,7 @@
 {
   "name": "session-callout",
   "version": "0.1.0",
-  "description": "Says which session finished or needs you, with a one-line summary. Stays quiet for the session you are looking at. Windows only.",
+  "description": "Says which session needs you and why, in one short sentence. Stays quiet for the session you are looking at. Windows only.",
   "license": "MIT",
   "author": { "name": "Milan9135" },
   "repository": "https://github.com/Milan9135/session-callout",
