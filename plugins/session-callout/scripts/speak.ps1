@@ -91,7 +91,7 @@ function Get-AiSummary([string]$Request, [string]$Reply) {
         'And OK to download tool X, 20 MB, from GitHub? becomes ASK: Can I download a tool? ' +
         'Otherwise output DONE: followed by only the main result, or the main problem if it failed, in at most 12 words. ' +
         'Write one short sentence in plain spoken language, with no file names, code or markdown. Output only that line.'
-    $dir = Join-Path $env:TEMP 'agent-voice-empty'   # no project files or CLAUDE.md here
+    $dir = Join-Path $env:TEMP 'session-callout-empty'   # no project files or CLAUDE.md here
     [void](New-Item -ItemType Directory -Force $dir)
     $psi = New-Object Diagnostics.ProcessStartInfo
     $psi.FileName = $exe
@@ -152,7 +152,7 @@ function Test-Viewing([string]$RawTitle, [double]$AwayMinutes) {
     if (-not $RawTitle) { return $false }
     Add-Type @'
 using System; using System.Text; using System.Runtime.InteropServices;
-public static class AgentVoiceWin {
+public static class SessionCalloutWin {
     [StructLayout(LayoutKind.Sequential)] struct LastInput { public uint Size; public uint Time; }
     [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
     [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
@@ -166,10 +166,10 @@ public static class AgentVoiceWin {
     }
 }
 '@
-    $front = Get-Process -Id ([AgentVoiceWin]::FrontPid()) -ErrorAction SilentlyContinue
+    $front = Get-Process -Id ([SessionCalloutWin]::FrontPid()) -ErrorAction SilentlyContinue
     if ($front.ProcessName -ne 'claude') { return $false }
-    if ([AgentVoiceWin]::IdleMinutes() -ge $AwayMinutes) { return $false }
-    $shown = [AgentVoiceWin]::FrontTitle() -replace '\s+[-\u2013\u2014]\s+Claude\s*$', ''
+    if ([SessionCalloutWin]::IdleMinutes() -ge $AwayMinutes) { return $false }
+    $shown = [SessionCalloutWin]::FrontTitle() -replace '\s+[-\u2013\u2014]\s+Claude\s*$', ''
     return ($shown -replace '\s+', ' ').Trim() -eq ($RawTitle -replace '\s+', ' ').Trim()
 }
 
@@ -270,7 +270,7 @@ try {
     $wav = New-ModelAudio $text $config
 
     # One session speaks at a time; the others wait their turn.
-    $mutex = New-Object Threading.Mutex($false, 'ClaudeAgentVoice')
+    $mutex = New-Object Threading.Mutex($false, 'ClaudeSessionCallout')
     try { $mine = $mutex.WaitOne(90000) } catch [Threading.AbandonedMutexException] { $mine = $true }
     if (-not $mine) { if ($wav) { Remove-Item -LiteralPath $wav }; exit 0 }
     try {

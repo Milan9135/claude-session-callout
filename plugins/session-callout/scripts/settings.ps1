@@ -8,7 +8,7 @@ Add-Type -AssemblyName PresentationFramework, System.Windows.Forms, System.Speec
 
 $window = [Windows.Markup.XamlReader]::Parse(@'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Agent Voice settings" Width="460" SizeToContent="Height" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
+        Title="Session Callout settings" Width="460" SizeToContent="Height" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
         FontFamily="Segoe UI" FontSize="14" Background="#FAFAF8" Foreground="#222222" UseLayoutRounding="True">
   <Window.Resources>
     <Style TargetType="Button"><Setter Property="Padding" Value="12,6"/></Style>

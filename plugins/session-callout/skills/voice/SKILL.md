@@ -1,6 +1,6 @@
 ---
 name: voice
-description: Change or troubleshoot the agent-voice plugin's spoken announcements - mute, unmute, pick a voice, speed, volume, install the natural voices, AI summaries, quiet rules, or why it did or didn't speak.
+description: Change or troubleshoot the session-callout plugin's spoken announcements - mute, unmute, pick a voice, speed, volume, install the natural voices, AI summaries, quiet rules, or why it did or didn't speak.
 argument-hint: "[status | mute | unmute | install | voice emma | slower | volume 60 | ...]"
 ---
 

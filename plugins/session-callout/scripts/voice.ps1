@@ -1,7 +1,7 @@
 # Shared by speak.ps1 and settings.ps1: settings, voices and playback.
 
 # Settings, logs and downloaded voices live in the plugin's data folder, which survives updates.
-$dataDir = if ($env:CLAUDE_PLUGIN_DATA) { $env:CLAUDE_PLUGIN_DATA } else { Join-Path $env:TEMP 'agent-voice-data' }
+$dataDir = if ($env:CLAUDE_PLUGIN_DATA) { $env:CLAUDE_PLUGIN_DATA } else { Join-Path $env:TEMP 'session-callout-data' }
 $configPath = Join-Path $dataDir 'config.json'
 $engineExe = Join-Path $dataDir 'kokoro\engine\bin\sherpa-onnx-offline-tts.exe'
 $kokoroModel = Join-Path $dataDir 'kokoro\model'
@@ -64,7 +64,7 @@ function New-ModelAudio([string]$Text, $Config) {
             $modelArgs = @(Get-ModelArguments $kokoroModel) + "--kokoro-lexicon=$kokoroModel\lexicon-$accent-en.txt" + "--sid=$id"
         }
         $speed = ([double]$Config.speed).ToString([Globalization.CultureInfo]::InvariantCulture)
-        $wav = Join-Path $env:TEMP "agent-voice-$PID.wav"
+        $wav = Join-Path $env:TEMP "session-callout-$PID.wav"
         # Quotes and backslashes can't appear in the text, so it always stays one argument.
         $safe = ($Text -replace '["\\]', ' ').TrimStart(' ', '-')
         $ErrorActionPreference = 'Continue'   # the engine logs to stderr even when it works

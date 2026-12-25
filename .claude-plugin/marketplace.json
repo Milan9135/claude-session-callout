@@ -1,11 +1,11 @@
 {
-  "name": "agent-voice",
+  "name": "session-callout",
   "description": "Spoken announcements for Claude Code sessions",
   "owner": { "name": "Milan9135" },
   "plugins": [
     {
-      "name": "agent-voice",
-      "source": "./plugins/agent-voice",
+      "name": "session-callout",
+      "source": "./plugins/session-callout",
       "description": "Says which session finished or needs you, with a one-line summary (Windows)"
     }
   ]

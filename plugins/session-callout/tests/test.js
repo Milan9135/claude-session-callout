@@ -5,7 +5,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-voice-'));
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'session-callout-'));
 const transcript = (name, ...rows) => {
   const p = path.join(dir, name);
   fs.writeFileSync(p, rows.map(r => JSON.stringify(r)).join('\n') + '\n');

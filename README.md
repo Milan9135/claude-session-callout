@@ -1,11 +1,11 @@
-# Agent Voice
+# Session Callout
 
 **Hear which Claude Code session finished, and what it needs from you.**
 
 > [!NOTE]
 > **Early version (0.1.0).** I started this project in December 2026. The main features work, and I've tried it out while building it and while working on other things, but it hasn't been thoroughly tested yet. See [Project status](#project-status) for details.
 
-Running several coding agents at once means constantly checking which one is done and which one is stuck on a question. Agent Voice says it out loud, using the session's own name and a one-line summary:
+Running several coding agents at once means constantly checking which one is done and which one is stuck on a question. Session Callout says it out loud, using the session's own name and a one-line summary:
 
 > "Shop checkout is done. The coupon discount now applies before tax."
 >
@@ -30,23 +30,23 @@ Running several coding agents at once means constantly checking which one is don
 You need Windows and the [`claude` command](https://code.claude.com/docs/en/overview). The Claude desktop app alone doesn't add that command to your terminal. Then run:
 
 ```
-claude plugin marketplace add Milan9135/agent-voice
-claude plugin install agent-voice@agent-voice
+claude plugin marketplace add Milan9135/session-callout
+claude plugin install session-callout@session-callout
 ```
 
 Restart Claude Code. It works right away with a Windows voice.
 
-For the natural voices, run `/agent-voice:settings` in a session and choose **Download natural voices** (157 MB). They sound much better, but take several seconds longer to start speaking.
+For the natural voices, run `/session-callout:settings` in a session and choose **Download natural voices** (157 MB). They sound much better, but take several seconds longer to start speaking.
 
 ## Settings
 
-Run `/agent-voice:settings` to open the settings window.
+Run `/session-callout:settings` to open the settings window.
 
-You can also ask in plain English with `/agent-voice:voice`, for example:
+You can also ask in plain English with `/session-callout:voice`, for example:
 
-- `/agent-voice:voice mute`
-- `/agent-voice:voice slower`
-- `/agent-voice:voice why did it just speak?`
+- `/session-callout:voice mute`
+- `/session-callout:voice slower`
+- `/session-callout:voice why did it just speak?`
 
 Changes apply from the next announcement.
 
@@ -54,7 +54,7 @@ Changes apply from the next announcement.
 
 In the settings window, choose **Add your own model** and pick the model's folder. It needs to be a Piper (VITS) or Kokoro voice in [sherpa-onnx format](https://k2-fsa.github.io/sherpa/onnx/tts/index.html): an `.onnx` file with a `tokens.txt` next to it. Ready-made ones are on the [sherpa-onnx releases page](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models).
 
-The natural voices need to be downloaded first, because they include the speech engine. If a model fails, Agent Voice uses a Windows voice and notes why in its log.
+The natural voices need to be downloaded first, because they include the speech engine. If a model fails, Session Callout uses a Windows voice and notes why in its log.
 
 ## How it works
 
@@ -68,7 +68,7 @@ flowchart LR
     F --> G[Speak]
 ```
 
-Claude Code runs [`speak.ps1`](plugins/agent-voice/scripts/speak.ps1) in the background on three [hook events](https://code.claude.com/docs/en/hooks):
+Claude Code runs [`speak.ps1`](plugins/session-callout/scripts/speak.ps1) in the background on three [hook events](https://code.claude.com/docs/en/hooks):
 
 | Event | Meaning |
 |---|---|
@@ -115,7 +115,7 @@ Claude Code runs [`speak.ps1`](plugins/agent-voice/scripts/speak.ps1) in the bac
 - Test the items above
 - Make natural voices start sooner
 
-Found a problem? Please [open an issue](https://github.com/Milan9135/agent-voice/issues).
+Found a problem? Please [open an issue](https://github.com/Milan9135/session-callout/issues).
 
 ## Limitations
 
@@ -129,20 +129,30 @@ Found a problem? Please [open an issue](https://github.com/Milan9135/agent-voice
 The tests need Node.js. They check the wording and the rules for staying silent, and make no sound:
 
 ```
-node plugins/agent-voice/tests/test.js
+node plugins/session-callout/tests/test.js
 ```
 
 To try local changes in a session:
 
 ```
-claude --plugin-dir plugins/agent-voice
+claude --plugin-dir plugins/session-callout
 ```
 
 ## Uninstall
 
 ```
-claude plugin uninstall agent-voice@agent-voice
+claude plugin uninstall session-callout@session-callout
 ```
+
+## Similar projects
+
+Other tools also give coding agents a voice, and may suit you better:
+
+- [kjw0716/agent-voice](https://github.com/kjw0716/agent-voice) speaks short fixed phrases for seven coding tools on Windows.
+- [Yugendiran/agent-voice](https://github.com/Yugendiran/agent-voice) narrates Claude Code and Codex while they work, on Windows, macOS and Linux.
+- [Herald](https://github.com/al3xjohnson/herald) reads a summary when Claude Code finishes, on Windows and macOS.
+
+Session Callout focuses on running several sessions at once: it says which session is talking, and stays quiet for the one you're already looking at.
 
 ## Credits
 
